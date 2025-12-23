@@ -1,0 +1,46 @@
+<!doctype html><html>
+<body>
+
+<p id="ans">答案生成處</p>
+
+<input type=text name=t1 size=3 value="">
+<input type=button onclick="Check1()" value="猜測">
+
+<p id="output">.</p>
+<p id="time">.</p>
+
+
+<script>
+	var x=Math.floor(Math.random()*900)+100;
+	document.getElementById("ans").innerHTML="答案:"+x;
+
+	var starttime=Date.now();
+
+	function Check1(){
+		var inputval=document.getElementsByName("t1")[0].value;
+
+		if(x<inputval){
+			document.getElementById("output").innerHTML="答錯了!比答案大!";
+		}
+		else if(x>inputval){
+			document.getElementById("output").innerHTML="答錯了!比答案小!";
+		}
+		else{
+			var endtime=Date.now();
+			var usedtime=Math.floor((endtime-starttime)/1000);
+			var min=0;
+			var sec=0;
+			if(usedtime>=60){
+				min=Math.floor(usedtime/60);
+				sec=usedtime%60;
+			}
+			else{
+				sec=usedtime;
+			}
+			document.getElementById("output").innerHTML="答對了!";
+			document.getElementById("time").innerHTML="你總共使用"+min+"分"+sec+"秒";
+		}
+	}
+</script>
+</body>
+</html>

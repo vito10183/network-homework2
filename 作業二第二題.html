@@ -1,0 +1,41 @@
+<!doctype html><html>
+<body>
+
+<p>下面數字是否是質數</p>
+
+<input type=text name=t2 size=7 value="">
+<input type=button onclick="Check2()" value="質數?">
+
+<p id="output">.</p>
+
+<script>
+	function  prime(num){
+		if(num<2){
+			return false;
+		}
+		var t=parseInt(Math.sqrt(num));
+		for(var i=2;i<=t;i++){
+			if(num%i==0){
+				return false;
+			}
+		}
+		return true;
+	}
+
+
+	function Check2(){
+		var input=document.getElementsByName("t2")[0];
+		var inputval=input.value.trim();
+		var inputnum=parseInt(inputval,10);
+		if(prime(inputnum)){
+			document.getElementById("output").innerHTML=inputnum+"是質數!";
+		}
+		else{
+			document.getElementById("output").innerHTML=inputnum+"不是質數!";
+		}
+
+	}
+
+</script>
+</body>
+</html>
